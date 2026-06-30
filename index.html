@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EntrePares 1.0 — TP4</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="logo"> Criação de Cursos <span>TP4 — Visualizador de Arquivo Binário</span></div>
+</header>
+
+<div class="layout">
+
+  <!-- ── ESQUERDA ── -->
+  <div class="pleft">
+    <div class="ptitle">Gerenciar Cursos</div>
+
+    <div class="form-area">
+      <div class="frow">
+        <label>ID (somente leitura)</label>
+        <input id="fId" type="text" disabled placeholder="(gerado automaticamente)">
+      </div>
+      <div class="frow">
+        <label>Nome *</label>
+        <input id="fNome" type="text" maxlength="50" placeholder="Ex.: Descubra o Python">
+      </div>
+      <div class="frow">
+        <label>Código (10 chars — clique para gerar novo)</label>
+        <input id="fCodigo" type="text" maxlength="10" readonly style="cursor:pointer"
+               onclick="this.value=nanoId()" placeholder="clique para gerar">
+      </div>
+      <div class="frow">
+        <label>Data de início *</label>
+        <input id="fData" type="date">
+      </div>
+      <div class="frow">
+        <label>Estado *</label>
+        <select id="fEstado">
+          <option value="0">0 — Ativo, recebendo inscrições</option>
+          <option value="1">1 — Ativo, sem novas inscrições</option>
+          <option value="2">2 — Concluído</option>
+          <option value="3">3 — Cancelado</option>
+        </select>
+      </div>
+      <div class="frow">
+        <label>Descrição</label>
+        <textarea id="fDesc" maxlength="200" placeholder="Programa, dias, locais…"></textarea>
+      </div>
+
+      <div class="btn-row">
+        <button class="b-add" onclick="opIncluir()">➕ Incluir</button>
+        <button class="b-upd" onclick="opAlterar()">✏️ Alterar</button>
+        <button class="b-del" onclick="opExcluir()">🗑 Excluir</button>
+        <button class="b-clr" onclick="opLimpar()">✕ Limpar</button>
+      </div>
+    </div>
+
+    <!-- busca -->
+    <div class="srow">
+      <input id="sInput" type="text" placeholder="Buscar por nome…" oninput="renderLista()">
+      <button class="b-sch" onclick="opBuscar()">🔍 Buscar</button>
+    </div>
+
+    <div class="rlist" id="rlist">
+      <div class="empty">Nenhum curso cadastrado.</div>
+    </div>
+  </div>
+
+  <!-- ── DIREITA ── -->
+  <div class="pright">
+    <div class="legend">
+      <div class="li"><div class="ld fc-lapide"></div>lápide</div>
+      <div class="li"><div class="ld fc-tamanho"></div>tamanho</div>
+      <div class="li"><div class="ld fc-id"></div>id</div>
+      <div class="li"><div class="ld fc-nome"></div>nome</div>
+      <div class="li"><div class="ld fc-codigo"></div>código</div>
+      <div class="li"><div class="ld fc-data"></div>data</div>
+      <div class="li"><div class="ld fc-estado"></div>estado</div>
+      <div class="li"><div class="ld fc-descricao"></div>descrição</div>
+      <div class="li"><div class="ld" style="background:#2d1515"></div>excluído</div>
+    </div>
+    <div class="bstats" id="bstats"></div>
+    <div class="bview" id="bview">
+      <div class="empty" style="margin-top:40px">Arquivo vazio — inclua um curso para visualizar os bytes.</div>
+    </div>
+  </div>
+</div>
+
+<div id="tip"></div>
+<div id="notif"></div>
+
+<script src="conversoes.js"></script>
+<script src="arquivoCursos.js"></script>
+</body>
+</html>
