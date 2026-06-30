@@ -45,25 +45,27 @@ Validação: Confirme se o sistema realiza a persistência imediata e se increme
 
 Ação: Utilize o campo Buscar por nome... na parte inferior esquerda para localizar o curso criado. Uma vez retornado no grid de bytes à direita, correlacionar os blocos hexadecimais com a legenda de cores do topo:
 
-Tamanho (Verde claro) e ID (azul).
+Tamanho (verde claro) e ID (azul).
 
-Nome (laranja) e Código (Verde escuro).
+Nome (laranja) e Código (roxo).
 
-Data (Vermelho escuro) e Estado (Verde claro).
+Data (ciano escuro) e Estado (Vermelho).
 
-UserId FK (Ciano) e Descrição (Amarelo/Ouro).
+Descrição (Amarelo).
 
-Foco da Validação: Verificar visualmente se a conversão dos dados digitados para hexadecimal (como os caracteres em UTF-8/ASCII e os inteiros correspondentes) respeita rigidamente o mapeamento de cores definido na legenda.
+Validação: Verifique visualmente se a conversão dos dados digitados para hexadecimal (como os caracteres em UTF-8/ASCII e os inteiros correspondentes) respeita rigidamente o mapeamento de cores definido na legenda.
 
 3. Atualização e Comportamento Volumétrico (Update)
-Ação do Avaliador: Selecionar o registro, modificar um ou mais campos (como expandir o texto do nome ou da descrição para forçar uma string maior) e clicar no botão Alterar.
 
-Foco da Validação: Reparar no comportamento físico do vetor binário gerado no grid. O avaliador deve checar se a estrutura de bytes foi sobrescrita no mesmo endereço de memória física ou se houve deslocamento/reorganização do arquivo devido ao aumento volumétrico dos dados.
+Ação: Selecione o registro, modifique um ou mais campos (como expandir o texto do nome ou da descrição para forçar uma string maior) e clique no botão Alterar.
+
+Validação: Repare no comportamento físico do vetor binário gerado no grid. O avaliador deve checar se a estrutura de bytes foi sobrescrita no mesmo endereço de memória física ou se houve deslocamento/reorganização do arquivo devido ao aumento volumétrico dos dados.
 
 4. Remoção Lógica e Verificação de Estado (Delete)
-Ação do Avaliador: Comandar a exclusão do curso clicando no botão Excluir e avaliar imediatamente as mudanças no visualizador de bytes.
 
-Foco da Validação: Constatar a transição imediata de estado da lápide (marcada em Vermelho Vivo 01 no primeiro byte do registro, conforme a legenda) e o incremento do contador de Excluídos: 1 no cabeçalho. Deve-se avaliar se os dados do registro continuam fisicamente visíveis no arquivo, confirmando o comportamento de exclusão estritamente lógica (lápide ativada).
+Ação: Comande a exclusão do curso clicando no botão Excluir e avaliar imediatamente as mudanças no visualizador de bytes.
+
+Validação: Constate a transição imediata de estado da lápide (marcada em Vermelho Vivo 01 no primeiro byte do registro, conforme a legenda) e o incremento do contador de Excluídos: 1 no cabeçalho. Deve-se avaliar se os dados do registro continuam fisicamente visíveis no arquivo, confirmando o comportamento de exclusão estritamente lógica (lápide ativada).
 Métricas Coletadas (Escala Likert de 1 a 5):
 Legenda: 1: Discordo totalmente | 2: Discordo | 3: Neutro | 4: Concordo | 5: Concordo totalmente
 Item
